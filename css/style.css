@@ -4,6 +4,7 @@
 :root[data-theme="dark"]{--bg:#1f1a17;--panel:#2b2420;--text:#f3e8dc;--line:#4a3d34}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
+html,body{height:100%;margin:0;overscroll-behavior-x:none}
 body{background:var(--bg);color:var(--text);font-family:"Baloo 2","Segoe UI",system-ui,sans-serif;display:flex;flex-direction:column;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
 #bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;font-size:.85rem}
 button{font:inherit;border:2px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;padding:4px 12px;cursor:pointer}

@@ -5,8 +5,6 @@
   <meta name="viewport"
     content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <!-- Responsive -->
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
   <!-- SEO cơ bản -->
   <title>Tiggly Blocks – by Duongg Trò Chơi Học Hình Khối Cho Bé</title>
 
@@ -32,7 +30,9 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon.png">
 
   <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon.png">
-
+  <link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
   <!-- Open Graph: Facebook, Messenger, Zalo -->
   <meta property="og:type" content="website">
 
@@ -96,7 +96,7 @@
 </div>
 <div id="status"></div>
 <div id="games"><p class="learn">Học: nhận biết hình · phân loại · tư duy ghép hình · động vật</p></div>
-<div id="top"><button id="homeBtn" aria-label="Màn hình chính">🏠</button><div id="title"></div><span id="stars">⭐ 0</span><button id="gear" aria-label="Dành cho phụ huynh (giữ 1 giây)">⚙️</button></div>
+<div id="top"><button id="homeBtn" aria-label="Màn hình chính">🏠</button><div id="title"></div><span id="stars">⭐ 0</span><button id="gear" aria-label="Dành cho phụ huynh (giữ 1 giây)">⚙️</button><button id="fullscreenBtn" aria-label="Toàn màn hình">⛶</button></div>
 <div id="board"><div id="hud"></div><div id="hint">Đặt khối lên đây nhé!</div></div>
 <script src="js/core/config.js"></script>
 <script src="js/core/storage.js"></script>
@@ -121,5 +121,44 @@
 <script src="js/ui/home.js"></script>
 <script src="js/ui/parent.js"></script>
 <script src="js/ui/transition.js"></script>
+<script>
+  const fullscreenBtn = document.getElementById("fullscreenBtn");
+
+  fullscreenBtn.addEventListener("click", async () => {
+    if (document.fullscreenElement) {
+      try {
+        await document.exitFullscreen();
+      } catch (error) {
+        console.error("Không thể thoát chế độ toàn màn hình:", error);
+        document.getElementById("status").textContent =
+          "Chưa thể thoát chế độ toàn màn hình.";
+      }
+      return;
+    }
+
+    if (!document.documentElement.requestFullscreen) {
+      document.getElementById("status").textContent =
+        "Trình duyệt này chưa hỗ trợ fullscreen. Hãy thêm ứng dụng vào Màn hình chính để mở như app.";
+      return;
+    }
+
+    try {
+      await document.documentElement.requestFullscreen();
+    } catch (error) {
+      console.error("Không thể bật chế độ toàn màn hình:", error);
+      document.getElementById("status").textContent =
+        "Chưa thể bật toàn màn hình. Hãy thử mở ứng dụng từ Màn hình chính.";
+    }
+  });
+
+  document.addEventListener("fullscreenchange", () => {
+    const isFullscreen = Boolean(document.fullscreenElement);
+    fullscreenBtn.textContent = isFullscreen ? "↙" : "⛶";
+    fullscreenBtn.setAttribute(
+      "aria-label",
+      isFullscreen ? "Thoát toàn màn hình" : "Toàn màn hình"
+    );
+  });
+</script>
 </body>
 </html>
