@@ -207,7 +207,11 @@ Object.assign(gDraw,{
 }
 { /* giao diện gọn: giao diện thu lại khi kéo bộ phận, tự mở khi cần */
  const start0=gDraw.start,drag0=gDraw.startDrag,place0=gDraw.place,block0=gDraw.block,tap0=gDraw.tap,fin0=gDraw.finish;
- gDraw.start=function(){start0.call(this);hudSet("Đặt khối để tạo nhân vật")};
+gDraw.start=function(){
+  start0.call(this);hudSet("Đặt khối để tạo nhân vật");
+  let seen=null;try{seen=localStorage.getItem("tiggly-draw-seen")}catch(e){}
+  if(!seen){this.tray(true);try{localStorage.setItem("tiggly-draw-seen","1")}catch(e){}}   /* lần đầu: mở sẵn khay */
+};
  gDraw.startDrag=function(el,e){if(el.classList.contains("acc")){this.tray(false);this.trash(true)}drag0.call(this,el,e)};  /* kéo bộ phận: thu khay, hiện thùng rác */
  gDraw.place=function(el,x,y){place0.call(this,el,x,y);if(el.classList.contains("acc")){const t=document.getElementById("dtrash");if(t&&t.classList.contains("on"))t.classList.toggle("hot",this.overTrash(el))}};
  gDraw.block=function(t,x,y,n){const k=st.ch.length;block0.call(this,t,x,y,n);if(st.ch.length>k)this.tray(true)};          /* có nhân vật mới: mở khay */
