@@ -1,10 +1,14 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <meta charset="utf-8">
   <meta name="viewport"
     content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
   <!-- Responsive -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <!-- SEO cơ bản -->
   <title>Tiggly Blocks – by Duongg Trò Chơi Học Hình Khối Cho Bé</title>
 
@@ -30,9 +34,7 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon.png">
 
   <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon.png">
-  <link rel="manifest" href="/manifest.webmanifest">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+
   <!-- Open Graph: Facebook, Messenger, Zalo -->
   <meta property="og:type" content="website">
 
@@ -82,8 +84,24 @@
     </script>
 
 
+<meta name="description" content="Ứng dụng học hình cho trẻ 2-6 tuổi: nhận biết hình, phân loại, ghép hình sáng tạo và khám phá động vật cùng các khối vật lý.">
+<meta property="og:title" content="Tiggly Blocks - Chơi · Học · Sáng tạo">
+<meta property="og:description" content="Cùng các khối hình kỳ diệu! Dành cho trẻ từ 2-6 tuổi.">
+<meta property="og:image" content="images/ogp.jpg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tiggly Blocks">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="images/icon-180.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="css/style.css">
+<script>
+/* bảng báo lỗi: nếu một file JS bị lỗi, hiện dòng đỏ ở đầu trang (có thể xóa khi đã ổn định) */
+function showErr(msg){var d=document.createElement("div");d.style.cssText="position:fixed;left:0;right:0;top:0;z-index:9999;background:#c92a2a;color:#fff;font:13px/1.4 monospace;padding:8px 12px;white-space:pre-wrap";d.textContent=msg;(document.body||document.documentElement).appendChild(d)}
+addEventListener("error",function(e){showErr("LỖI: "+e.message+(e.lineno?"\n"+String(e.filename||"").split("/").slice(-2).join("/")+" dòng "+e.lineno:"\n(mở Console / F12 để xem chi tiết)"))});
+</script>
 </head>
 <body>
 <div id="bar" hidden>
@@ -96,7 +114,7 @@
 </div>
 <div id="status"></div>
 <div id="games"><p class="learn">Học: nhận biết hình · phân loại · tư duy ghép hình · động vật</p></div>
-<div id="top"><button id="homeBtn" aria-label="Màn hình chính">🏠</button><div id="title"></div><span id="stars">⭐ 0</span><button id="gear" aria-label="Dành cho phụ huynh (giữ 1 giây)">⚙️</button><button id="fullscreenBtn" aria-label="Toàn màn hình">⛶</button></div>
+<div id="top"><button id="homeBtn" aria-label="Màn hình chính">🏠</button><div id="title"></div><span id="stars">⭐ 0</span><button id="fsBtn" aria-label="Toàn màn hình"></button><button id="gear" aria-label="Dành cho phụ huynh (giữ 1 giây)">⚙️</button></div>
 <div id="board"><div id="hud"></div><div id="hint">Đặt khối lên đây nhé!</div></div>
 <script src="js/core/config.js"></script>
 <script src="js/core/storage.js"></script>
@@ -116,49 +134,13 @@
 <script src="js/games/riddle.js"></script>
 <script src="js/games/balloon.js"></script>
 <script src="js/games/draw.js"></script>
+<script src="js/games/draw-parts.js"></script>
 <script src="js/modes.js"></script>
 <script src="js/ui/base.js"></script>
 <script src="js/ui/home.js"></script>
 <script src="js/ui/parent.js"></script>
 <script src="js/ui/transition.js"></script>
-<script>
-  const fullscreenBtn = document.getElementById("fullscreenBtn");
-
-  fullscreenBtn.addEventListener("click", async () => {
-    if (document.fullscreenElement) {
-      try {
-        await document.exitFullscreen();
-      } catch (error) {
-        console.error("Không thể thoát chế độ toàn màn hình:", error);
-        document.getElementById("status").textContent =
-          "Chưa thể thoát chế độ toàn màn hình.";
-      }
-      return;
-    }
-
-    if (!document.documentElement.requestFullscreen) {
-      document.getElementById("status").textContent =
-        "Trình duyệt này chưa hỗ trợ fullscreen. Hãy thêm ứng dụng vào Màn hình chính để mở như app.";
-      return;
-    }
-
-    try {
-      await document.documentElement.requestFullscreen();
-    } catch (error) {
-      console.error("Không thể bật chế độ toàn màn hình:", error);
-      document.getElementById("status").textContent =
-        "Chưa thể bật toàn màn hình. Hãy thử mở ứng dụng từ Màn hình chính.";
-    }
-  });
-
-  document.addEventListener("fullscreenchange", () => {
-    const isFullscreen = Boolean(document.fullscreenElement);
-    fullscreenBtn.textContent = isFullscreen ? "↙" : "⛶";
-    fullscreenBtn.setAttribute(
-      "aria-label",
-      isFullscreen ? "Thoát toàn màn hình" : "Toàn màn hình"
-    );
-  });
-</script>
+<script src="js/ui/kiosk.js"></script>
+<script src="js/ui/demo.js"></script>
 </body>
 </html>

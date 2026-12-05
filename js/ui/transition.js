@@ -5,7 +5,7 @@ const wipe=document.createElement("div");wipe.id="wipe";document.body.appendChil
 const darkMode=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):{matches:false};
 let lockUntil=0;
 function transitionTo(color,ev,swap){
-  const t0=performance.now();if(t0<lockUntil)return;lockUntil=t0+FADE_IN+HOLD+FADE_OUT+500; /* chặn bấm liên tiếp */
+  const t0=performance.now();if(t0<lockUntil)return;lockUntil=t0+FADE_IN+HOLD+FADE_OUT+200; /* chặn bấm liên tiếp */
   clearAllTimers();
   wipe.style.background=darkMode.matches?"":`color-mix(in srgb,${color} 16%,#fff)`;   /* pha màu ô vừa chạm thật nhạt */
   wipe.classList.add("on");

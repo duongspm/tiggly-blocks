@@ -14,7 +14,7 @@ const CATS=[["💡","Khám phá hình khối","#9c36b5",["saf","find","riddle"]]
 CATS.forEach(([ic,nm,c,ms])=>{
  const s=document.createElement("section");s.className="cat";s.style.setProperty("--cc",c);
  s.innerHTML=`<h3>${ic} ${nm}</h3><div class="cgrid"></div>`;
- ms.forEach(m=>s.querySelector(".cgrid").appendChild(home.querySelector(`button[data-m="${m}"]`)));
+ ms.forEach(m=>{const b=home.querySelector(`button[data-m="${m}"]`);if(b)s.querySelector(".cgrid").appendChild(b)});
  home.appendChild(s);
 });
 ["circle","square","triangle","star"].forEach((t,i)=>{const d=document.createElement("div");d.className="deco d"+i;d.innerHTML=svg(t);home.appendChild(d)});
